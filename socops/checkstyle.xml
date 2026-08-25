@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC
+    "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+    "https://checkstyle.org/dtds/configuration_1_3.dtd">
+
+<module name="Checker">
+    <property name="severity" value="error"/>
+    <property name="fileExtensions" value="java"/>
+
+    <!-- No trailing whitespace on any line -->
+    <module name="RegexpSingleline">
+        <property name="format" value="[ \t]+$"/>
+        <property name="message" value="Trailing whitespace"/>
+    </module>
+
+    <module name="TreeWalker">
+
+        <!-- Unused imports -->
+        <module name="UnusedImports"/>
+
+        <!-- Redundant import (duplicate or java.lang.*) -->
+        <module name="RedundantImport"/>
+
+        <!-- No wildcard imports -->
+        <module name="AvoidStarImport"/>
+
+        <!-- Import ordering: static first, then non-static, alphabetical -->
+        <module name="ImportOrder">
+            <property name="option" value="top"/>
+            <property name="sortStaticImportsAlphabetically" value="true"/>
+            <property name="separatedStaticGroups" value="true"/>
+        </module>
+
+        <!-- Braces always required -->
+        <module name="NeedBraces"/>
+
+        <!-- Whitespace around operators -->
+        <module name="WhitespaceAround"/>
+
+        <!-- One statement per line -->
+        <module name="OneStatementPerLine"/>
+
+        <!-- No extra blank lines -->
+        <module name="EmptyLineSeparator">
+            <property name="allowNoEmptyLineBetweenFields" value="true"/>
+        </module>
+
+        <!-- Method/constructor/field modifiers in the canonical order -->
+        <module name="ModifierOrder"/>
+
+        <!-- Constant names: UPPER_SNAKE_CASE -->
+        <module name="ConstantName"/>
+
+        <!-- Local variable and parameter names -->
+        <module name="LocalVariableName"/>
+        <module name="ParameterName"/>
+
+        <!-- Method names: lowerCamelCase -->
+        <module name="MethodName"/>
+
+        <!-- Type names: UpperCamelCase -->
+        <module name="TypeName"/>
+
+    </module>
+</module>
